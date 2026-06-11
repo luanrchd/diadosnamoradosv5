@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presente de dia dos namorados</title>
+    <style>
+        /* ESTILIZAÇÃO GERAL BLACK & PINK */
+        body { 
+            background-color: #000000; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            color: #ff69b4; 
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 500px; margin: auto; }
+
+        /* TÍTULO EM IMAGEM */
+        .header-container { width: 100%; padding: 10px 0; }
+        #img-titulo {
+            max-width: 90%; 
+            height: auto;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 10px #ff69b4); 
+        }
+
+        /* RELÓGIO MUNDIAL */
+        #contador { 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            margin: 20px 0; 
+            padding: 15px; 
+            border: 2px solid #ff69b4; 
+            border-radius: 20px; 
+            background: rgba(255, 105, 180, 0.05);
+            box-shadow: 0 0 15px #ff1493;
+        }
+
+        /* CARROSSEL DE FOTOS VERTICAL */
+        .carrossel { 
+            position: relative; 
+            width: 85%; max-width: 400px; height: 550px; 
+            margin: auto; overflow: hidden; 
+            border-radius: 25px; border: 3px solid #ff69b4; 
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.4);
+        }
+        .fotos img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .fotos img.active { display: block; }
+
+        /* ESTATÍSTICAS */
+        .estatisticas-container {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ff69b4;
+            border-radius: 20px;
+            background: rgba(20, 20, 20, 0.8);
+        }
+        .card-estatistica { display: none; min-height: 120px; }
+        .card-estatistica.active { 
+            display: flex; flex-direction: column; justify-content: center;
+            animation: fadeIn 0.5s; 
+        }
+        .card-estatistica h3 { margin: 0 0 10px 0; font-size: 1.4rem; }
+        .card-estatistica p { margin: 0; font-size: 1.1rem; color: #fff; text-shadow: 0 0 5px #ff69b4; }
+
+        /* SEÇÃO SPOTIFY (DUAS MÚSICAS) */
+        .spotify-container {
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px solid #ff69b4;
+            border-radius: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px #ff1493;
+        }
+        .spotify-container h4 { margin-bottom: 20px; font-size: 1.3rem; text-shadow: 0 0 5px #ff69b4; }
+        
+        /* Espaçamento entre os players */
+        .spotify-player { margin-bottom: 15px; border-radius: 12px; overflow: hidden; }
+        .spotify-player:last-child { margin-bottom: 0; }
+
+        /* BOTÕES */
+        .botoes { margin-top: 15px; display: flex; justify-content: center; gap: 10px; }
+        button { 
+            background-color: #ff69b4; border: none; padding: 10px 15px; 
+            border-radius: 50px; cursor: pointer; font-weight: bold; 
+            color: black; transition: 0.3s;
+        }
+        button:hover { background-color: #ff1493; transform: scale(1.1); }
+
+        #legenda { color: #ffb6c1; font-style: italic; margin-top: 10px; min-height: 2em; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <img src="meu_titulo.png" id="img-titulo" alt="Título">
+        </div>
+        
+        <div id="contador">Sincronizando nosso amor...</div>
+
+        <!-- CARROSSEL DE FOTOS -->
+        <div class="carrossel">
+            <div class="fotos" id="galeria">
+                <img src="Foto primeiro dia namorando.jpg" class="active">
+                <img src="primeiro encontro.jpg">
+                <img src="foto exporfeira.jpg">
+                <img src="foto no espelho.jpg">
+                <img src="primeiro ano novo juntos.jpg">
+                <img src="primeiro aniversário dela juntos.jpg">
+                <img src="foto foda.jpg">
+                <img src="dois anos de namoro.jpeg">
+                <img src="ano novo junto.jpeg">
+                <img src="foto recente.jpeg">
+            </div>
+        </div>
+        <div class="botoes">
+            <button onclick="mudarFoto(-1)">⬅️ Foto</button>
+            <button onclick="mudarFoto(1)">Foto ➡️</button>
+        </div>
+        <p id="legenda">O início da nossa história...</p>
+
+        <!-- ESTATÍSTICAS -->
+        <div class="estatisticas-container">
+            <div id="estat-galeria">
+                <div class="card-estatistica active">
+                    <h3>Corinthians</h3>
+                    <p>Assistimos 172 jogos juntos, vencemos 78 com 226 gols e 3 títulos conquistados, ganhamos da porcada, do flamidia e do vasco</p>
+                </div>
+                <div class="card-estatistica">
+                    <h3>Lugares que já saimos</h3>
+                    <p>Já saímos para mais de 50 lugares diferentes (mesmo morando em mcp kkkk) e o nosso lugar preferido com certeza é o Garden.</p>
+                </div>
+                <div class="card-estatistica">
+                    <h3>Cinema</h3>
+                    <p>Assistimos 11 filmes diferentes: 21 horas e 33 minutos de tela juntos.</p>
+                </div>
+                <div class="card-estatistica">
+                    <h3>Resident Evil</h3>
+                    <p>Jogamos 6 jogos da franquia, zeramos 4 e o COM CERTEZA o que a gente já jogou infinitas horas juntos foi o RE 2 REMAKE.</p>
+                </div>
+            </div>
+            <div class="botoes">
+                <button onclick="mudarEstatistica(-1)">⬅️ Stat</button>
+                <button onclick="mudarEstatistica(1)">Stat ➡️</button>
+            </div>
+        </div>
+
+        <!-- SEÇÃO SPOTIFY COM DUAS MÚSICAS -->
+        <div class="spotify-container">
+            <h4>Nossa Trilha Sonora</h4>
+            
+            <!-- Primeira Música -->
+            <div class="spotify-player">
+                <iframe 
+                    src="https://open.spotify.com/embed/track/6Qyc6fS4DsZjB2mRW9DsQs?si=BelQCcqETiG6y7uUw-LBRg"
+                    width="100%" height="80" frameBorder="0" allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Segunda Música -->
+            <div class="spotify-player">
+                <iframe 
+                    src="https://open.spotify.com/embed/track/3PlKQNlbL4767rND3HnqSI?si=7AktMvT8Tz6fTYegSxbveA" 
+                    width="100%" height="80" frameBorder="0" allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <!-- NOVO CARROSSEL: BUQUÊS -->
+        <h2 style="margin-top: 40px;"> Todos as flores que já te dei</h2>
+        <div class="carrossel">
+            <div class="buques" id="galeria-buques">
+                <!-- Substitua buque1.jpg, etc, pelos seus arquivos reais -->
+                <img src="buquê 1.jpeg" class="active">
+                <img src="buquê 2.jpeg">
+                <img src="buquê 3.jpeg">
+                <img src="buquê 4.jpeg">
+                <img src="buquê 5.jpeg">
+            </div>
+        </div>
+        <div class="botoes">
+            <button onclick="mudarBuque(-1)">⬅️</button>
+            <span style="font-weight: bold; align-self: center;">Ver Buquês</span>
+            <button onclick="mudarBuque(1)">➡️</button>
+        </div>
+ <!-- SEÇÃO DE TEXTO LONGO (NOVO) -->
+        <div class="texto-longo-container">
+            <h3> Para a minha ivita</h3>
+            <p>
+                Você sabe que não sou tão talentoso quanto você na arte de fazer cartas, então eu fiz isso aqui.
+                vi como você me apoiou ontem, quando testou meu projeto de extensão e pensei porque não fazer um  
+                site do zero pra minha neném? aqui está princesa, espero que tenha gostado muito de tudo e tô ansioso desde já pela sua reação. 
+                <br><br>
+                Feliz dia dos namorados dnv. Estou muito feliz em passar essa cada maravilhosa com a mulher da minha vida. Peço muito a Deus que 
+                continue me abençoando com o prazer de dividir a vida com você.Eu te amo.
+            </p>
+        </div>
+
+    </div>
+    <script>
+        // RELÓGIO MUNDIAL
+        const dataInicio = new Date(2024, 2, 25, 0, 0, 0); 
+        function atualizarRelogio() {
+            const agora = new Date();
+            let anos = agora.getFullYear() - dataInicio.getFullYear();
+            let meses = agora.getMonth() - dataInicio.getMonth();
+            let dias = agora.getDate() - dataInicio.getDate();
+            if (dias < 0) { meses--; dias += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate(); }
+            if (meses < 0) { anos--; meses += 12; }
+            const h = String(agora.getHours()).padStart(2, '0');
+            const m = String(agora.getMinutes()).padStart(2, '0');
+            const s = String(agora.getSeconds()).padStart(2, '0');
+            document.getElementById("contador").innerHTML = `Juntos há: <b>${anos} anos, ${meses} meses e ${dias} dias</b><br>${h}h ${m}min ${s}s`;
+        }
+        setInterval(atualizarRelogio, 1000);
+
+        // CARROSSEL FOTOS
+        let fotoAtual = 0;
+        const legendas = ["Nossa primeira foto juntos, dois bebês ainda", "Nosso primeiro encontro de verdade, parece que foi ontem, você esquecendo sua bolsa na parte escura da praça, tomamos sorvete e depois comemos um pizzaburguer vendo o coringão ganhar do américa de natal.", "Nossa primeira fotinha impressa que você tem até hoje no seua armário pllon", "Época que você vivia lá no barcelona roubando minhas camisas", "Nosso primeiro ano novo juntos", "Seu Anivesário de 21 anos", "O dia que você apareceu lá em casa quase de madrugada pra esperar seus pais", "2 anos!", "Nossa segunda virada de ano juntos, consegui cumprir minha promessa de tirar a cnh antes do natal para andar de carro com você.", "Nossa fotinha mais recente pra mostrar o quanto mudamos a longo de todo esse tempo!"];
+        function mudarFoto(dir) {
+            const fotos = document.querySelectorAll("#galeria img");
+            fotos[fotoAtual].classList.remove("active");
+            fotoAtual = (fotoAtual + dir + fotos.length) % fotos.length;
+            fotos[fotoAtual].classList.add("active");
+            document.getElementById("legenda").innerHTML = legendas[fotoAtual];
+        }
+
+        // CARROSSEL ESTATÍSTICAS
+        let estatAtual = 0;
+        function mudarEstatistica(dir) {
+            const cards = document.querySelectorAll(".card-estatistica");
+            cards[estatAtual].classList.remove("active");
+            estatAtual = (estatAtual + dir + cards.length) % cards.length;
+            cards[estatAtual].classList.add("active");
+        }
+
+        window.onload = atualizarRelogio;
+    </script>
+</body>
+</html>
